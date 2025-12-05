@@ -1,0 +1,54 @@
+.container {
+  max-width: 900px;
+  margin: 20px auto;
+}
+
+/* Estilo para alinhar o título e o botão lado a lado */
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.data-card {
+  border-radius: 8px;
+  overflow: hidden; /* Garante que as bordas arredondadas funcionem com a tabela */
+}
+
+/* Estilo para a mensagem de estado vazio, mais integrada */
+.empty-state-message {
+  padding: 40px 20px;
+  text-align: center;
+  color: #757575;
+  background-color: #f5f5f5;
+  font-size: 1rem;
+}
+
+/* Garante que a tabela Material ocupe 100% da largura do container */
+.mat-table {
+  width: 100%;
+}
+
+/* Ajusta o padding das células para melhor visualização */
+.mat-header-cell, .mat-cell {
+  padding: 0 16px;
+}
+
+/* ... estilos existentes ... */
+
+/* Centraliza os botões de ação dentro da célula da tabela */
+.action-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px; /* Adiciona um pequeno espaço entre os botões */
+}
+
+/* Opcional: Garante que os ícones tenham o tamanho padrão se necessário */
+.mat-icon {
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+}
+

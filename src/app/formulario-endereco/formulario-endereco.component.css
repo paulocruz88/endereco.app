@@ -1,0 +1,38 @@
+.container {
+  max-width: 800px;
+  margin: auto;
+}
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+
+.full-width {
+  flex: 1 1 100%;
+}
+
+.medium-width {
+  flex: 1 1 calc(60% - 10px);
+}
+
+
+.short-width {
+  flex: 1 1 calc(40% - 10px);
+}
+
+
+@media (max-width: 600px) {
+  .medium-width, .short-width {
+    flex: 1 1 100%;
+  }
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}

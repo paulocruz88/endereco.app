@@ -1,0 +1,54 @@
+<div class="container mt-5">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>{{ isEdicao ? 'Editar Endereço' : 'Novo Endereço' }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="enderecoForm" (ngSubmit)="salvar()" class="form-grid">
+
+        <!-- Linha 1: Logradouro e Número -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Logradouro</mat-label>
+          <input matInput formControlName="logradouro" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="short-width">
+          <mat-label>Número</mat-label>
+          <input matInput formControlName="numero" required>
+        </mat-form-field>
+
+        <!-- Linha 2: Complemento e Bairro -->
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Complemento</mat-label>
+          <input matInput formControlName="complemento">
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Bairro</mat-label>
+          <input matInput formControlName="bairro" required>
+        </mat-form-field>
+
+        <!-- Linha 3: CEP, Cidade e Estado -->
+        <mat-form-field appearance="fill" class="short-width">
+          <mat-label>CEP</mat-label>
+          <input matInput formControlName="cep" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="medium-width">
+          <mat-label>Cidade</mat-label>
+          <input matInput formControlName="cidade" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" class="short-width">
+          <mat-label>Estado</mat-label>
+          <input matInput formControlName="estado" required maxlength="2">
+        </mat-form-field>
+
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="salvar()" [disabled]="!enderecoForm.valid">Salvar</button>
+      <a mat-button routerLink="/enderecos">Cancelar</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

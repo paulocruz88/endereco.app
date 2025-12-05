@@ -1,0 +1,32 @@
+/* Importação do Bootstrap */
+@import "~bootstrap/dist/css/bootstrap.min.css";
+
+/* Importação do Tema Angular Material */
+@import "./custom-theme.scss";
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-image: url("https://example.com/images/myImg.jpg");
+}
+
+/* --- SOLUÇÃO DE ALINHAMENTO --- */
+
+/* Aplica display: flex a todas as células da tabela Material para garantir alinhamento vertical */
+td.mat-cell, th.mat-header-cell {
+  display: flex !important;
+  align-items: center !important; /* Centraliza verticalmente */
+  padding: 0 16px !important;
+}
+
+/* Centraliza o conteúdo horizontalmente especificamente na coluna 'Ações' */
+td.mat-column-acoes {
+  justify-content: center !important;
+}
+
+/* Centraliza o título do cabeçalho da coluna 'Ações' */
+th.mat-header-cell.mat-column-acoes {
+  text-align: center !important;
+  justify-content: center !important;
+}

@@ -1,0 +1,31 @@
+// Importa as mixins e funções necessárias do Angular Material.
+@use '@angular/material' as mat;
+
+// 1. Definição das paletas:
+// Usamos as paletas M2 com os prefixos 'm2-' para compatibilidade em M3.
+$meu-app-primary: mat.m2-define-palette(mat.$m2-indigo-palette); // <-- Corrigido
+$meu-app-tertiary: mat.m2-define-palette(mat.$m2-pink-palette); // <-- Corrigido
+$meu-app-warn: mat.m2-define-palette(mat.$m2-red-palette); // <-- Corrigido
+
+// 2. Criação da configuração de tema (light):
+// Usamos m2-define-light-theme para compatibilidade total.
+$meu-app-light-theme: mat.m2-define-light-theme((
+  color: (
+    primary: $meu-app-primary,
+    accent: $meu-app-tertiary, // Usa 'accent' para M2/compatibilidade
+    warn: $meu-app-warn,
+  ),
+  // Removida a tipografia M2/M3 incompatível na função theme().
+  density: 0,
+));
+
+// 3. Aplicação do tema ao elemento html:
+html {
+  // all-component-themes é compatível e aplica o tema.
+  @include mat.all-component-themes($meu-app-light-theme);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
